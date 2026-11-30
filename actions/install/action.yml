@@ -34,8 +34,8 @@ inputs:
     default: strict
   version:
     description: >
-      Version of skopeo to install, such as 1.24.1. A leading "v" is ignored.
-    default: "1.24.1"
+      Version of skopeo to install, such as 1.25.2. A leading "v" is ignored.
+    default: "1.25.2"
 
 runs:
   using: composite

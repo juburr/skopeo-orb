@@ -8,14 +8,14 @@ description: >
 usage:
   version: 2.1
   orbs:
-    skopeo: juburr/skopeo-orb@0.2.2
+    skopeo: juburr/skopeo-orb@0.2.3
   jobs:
     mirror-base-image:
       docker:
         - image: cimg/base:current-22.04
       steps:
         - skopeo/install:
-            version: "1.24.1"
+            version: "1.25.2"
         - skopeo/login:
             registry: registry.example.com
         - skopeo/copy:

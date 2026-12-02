@@ -109,7 +109,7 @@ Add the orb, install skopeo, promote an image. Copy this into `.circleci/config.
 version: 2.1
 
 orbs:
-  skopeo: juburr/skopeo-orb@0.2.2
+  skopeo: juburr/skopeo-orb@0.2.3
 
 jobs:
   promote:
@@ -117,7 +117,7 @@ jobs:
       - image: cimg/base:current-22.04
     steps:
       - skopeo/install:
-          version: "1.24.1"
+          version: "1.25.2"
       # Reads the credentials from REGISTRY_USERNAME and REGISTRY_PASSWORD.
       - skopeo/login:
           registry: ghcr.io
@@ -157,26 +157,26 @@ jobs:
   promote:
     runs-on: ubuntu-24.04
     steps:
-      - uses: juburr/skopeo-orb/actions/install@v0.2.2
+      - uses: juburr/skopeo-orb/actions/install@v0.2.3
         with:
-          version: "1.24.1"
+          version: "1.25.2"
       # Reads the credentials from REGISTRY_USERNAME and REGISTRY_PASSWORD.
-      - uses: juburr/skopeo-orb/actions/login@v0.2.2
+      - uses: juburr/skopeo-orb/actions/login@v0.2.3
         env:
           REGISTRY_USERNAME: ${{ github.actor }}
           REGISTRY_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
         with:
           registry: ghcr.io
-      - uses: juburr/skopeo-orb/actions/inspect@v0.2.2
+      - uses: juburr/skopeo-orb/actions/inspect@v0.2.3
         with:
           image: docker://ghcr.io/my-org/myapp:staging
           no_tags: true
-      - uses: juburr/skopeo-orb/actions/copy@v0.2.2
+      - uses: juburr/skopeo-orb/actions/copy@v0.2.3
         with:
           source: docker://ghcr.io/my-org/myapp@${{ env.SKOPEO_DIGEST }}
           destination: docker://ghcr.io/my-org/myapp:1.2.3
           extra_args: --preserve-digests
-      - uses: juburr/skopeo-orb/actions/logout@v0.2.2
+      - uses: juburr/skopeo-orb/actions/logout@v0.2.3
         if: always()
         with:
           registry: ghcr.io
@@ -199,7 +199,7 @@ Copy a public image into your own registry, every platform at once, so your buil
 ```yaml
 steps:
   - skopeo/install:
-      version: "1.24.1"
+      version: "1.25.2"
   - skopeo/login:
       registry: registry.example.com
   - skopeo/copy:
@@ -267,7 +267,7 @@ Builds skopeo for Linux on amd64 or arm64 and installs it after verifying its SH
 
 | Parameter | Default | Description |
 | --- | --- | --- |
-| `version` | `1.24.1` | skopeo release to install; a leading `v` is ignored. Pin it so skopeo only changes when you decide to. Values that aren't a release version, such as `latest`, are rejected. |
+| `version` | `1.25.2` | skopeo release to install; a leading `v` is ignored. Pin it so skopeo only changes when you decide to. Values that aren't a release version, such as `latest`, are rejected. |
 | `install_path` | `$HOME/bin` | Absolute path of the directory to install into, writable without root. Created if needed, and added to `PATH` for later steps when it isn't already on it. A leading `~/` is expanded. |
 | `verify_checksums` | `strict` | `strict`, `known_versions` or `false`. See [Checksum Verification](#-checksum-verification). |
 | `caching` | `true` | Cache the verified binary between jobs, keyed by version, CPU architecture and home directory, so only the first job builds it. A cached binary is verified again before it is installed. |
@@ -341,16 +341,16 @@ Each of the orb's commands has a GitHub Action of the same name. The actions run
 
 | Action | Orb command |
 | --- | --- |
-| `juburr/skopeo-orb/actions/install@v0.2.2` | [`skopeo/install`](#skopeoinstall) |
-| `juburr/skopeo-orb/actions/login@v0.2.2` | [`skopeo/login`](#skopeologin) |
-| `juburr/skopeo-orb/actions/logout@v0.2.2` | [`skopeo/logout`](#skopeologout) |
-| `juburr/skopeo-orb/actions/copy@v0.2.2` | [`skopeo/copy`](#skopeocopy) |
-| `juburr/skopeo-orb/actions/inspect@v0.2.2` | [`skopeo/inspect`](#skopeoinspect) |
-| `juburr/skopeo-orb/actions/list_tags@v0.2.2` | [`skopeo/list_tags`](#skopeolist_tags) |
+| `juburr/skopeo-orb/actions/install@v0.2.3` | [`skopeo/install`](#skopeoinstall) |
+| `juburr/skopeo-orb/actions/login@v0.2.3` | [`skopeo/login`](#skopeologin) |
+| `juburr/skopeo-orb/actions/logout@v0.2.3` | [`skopeo/logout`](#skopeologout) |
+| `juburr/skopeo-orb/actions/copy@v0.2.3` | [`skopeo/copy`](#skopeocopy) |
+| `juburr/skopeo-orb/actions/inspect@v0.2.3` | [`skopeo/inspect`](#skopeoinspect) |
+| `juburr/skopeo-orb/actions/list_tags@v0.2.3` | [`skopeo/list_tags`](#skopeolist_tags) |
 
 How they differ from the orb's commands:
 
-- **Versions.** An action is referenced by the repository's release tag, such as `v0.2.2`, the same tag the orb is published from. There is no moving major tag yet. For the strongest pinning, use the tag's commit SHA: `juburr/skopeo-orb/actions/copy@<sha> # v0.2.1`.
+- **Versions.** An action is referenced by the repository's release tag, such as `v0.2.3`, the same tag the orb is published from. There is no moving major tag yet. For the strongest pinning, use the tag's commit SHA: `juburr/skopeo-orb/actions/copy@<sha> # v0.2.1`.
 - **Inputs are strings.** Write booleans quoted or not (`tls_verify: false` reaches the script as `false`); the scripts check every boolean and `multi_arch` themselves.
 - **Credentials.** `login`'s `username` and `password` name environment variables, as in the orb. Set them in the `env` of the step that uses `login`, from secrets, as in the [Quick Start](#github-actions). They reach the action's script and nothing else.
 - **Environment variables.** The orb expands `$NAME` in its parameters with the CircleCI CLI, which GitHub's runners don't have, so the actions take values as they are. Use GitHub's expressions instead, such as `destination: docker://ghcr.io/my-org/myapp:${{ github.sha }}`, or `${{ env.SKOPEO_DIGEST }}` for the digest an earlier step exported.
@@ -397,7 +397,7 @@ The `install` command checks the skopeo binary it builds against a SHA-512 looku
 
 The Go release that builds skopeo is checked against its own SHA-512 in every mode.
 
-The table covers every skopeo release from 1.14.0 through 1.24.1, the default `version`, built with Go 1.27.3, except 1.23.0, which Go 1.27 can't build (its gRPC uses an HTTP/2 server that `golang.org/x/net` leaves out under Go 1.27), and which Go 1.26.10 builds instead. Go builds are reproducible: the same source, Go release and settings give the same bytes on any machine, which is what lets the orb pin a checksum for a binary it builds on your executor. `src/scripts/install_hash.sh` makes each entry with the same build `install` runs: it checks the Go archive against the SHA-256 go.dev publishes for it, builds the release from proxy.golang.org with Go's checksum database on, and prints the SHA-512 of each binary. If you pin a skopeo release newer than this orb, `strict` fails until the orb is upgraded. Upgrade the orb (or open a PR adding the checksums) rather than opting out. `known_versions` and `false` remain available for cases where you accept running an unverified binary.
+The table covers every skopeo release from 1.14.0 through 1.25.2, the default `version`, built with Go 1.27.3, except 1.23.0, which Go 1.27 can't build (its gRPC uses an HTTP/2 server that `golang.org/x/net` leaves out under Go 1.27), and which Go 1.26.10 builds instead. Go builds are reproducible: the same source, Go release and settings give the same bytes on any machine, which is what lets the orb pin a checksum for a binary it builds on your executor. `src/scripts/install_hash.sh` makes each entry with the same build `install` runs: it checks the Go archive against the SHA-256 go.dev publishes for it, builds the release from proxy.golang.org with Go's checksum database on, and prints the SHA-512 of each binary. If you pin a skopeo release newer than this orb, `strict` fails until the orb is upgraded. Upgrade the orb (or open a PR adding the checksums) rather than opting out. `known_versions` and `false` remain available for cases where you accept running an unverified binary.
 
 ## 🌐 Network Access
 
